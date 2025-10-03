@@ -1,4 +1,55 @@
-package PACKAGE_NAME;
+public class Vendedor extends Empleado{
 
-public class Vendedor {
+    private double ventasMensuales;
+    private double porcentajeComision;
+
+    public Vendedor() {
+    }
+
+    public Vendedor(String id, String nombre, double salarioBase, double ventasMensuales, double porcentajeComision) {
+        super(id, nombre, salarioBase);
+        this.ventasMensuales = ventasMensuales;
+        this.porcentajeComision = porcentajeComision;
+    }
+
+    public double getVentasMensuales() {
+        return ventasMensuales;
+    }
+
+    public void setVentasMensuales(double ventasMensuales) {
+        this.ventasMensuales = ventasMensuales;
+    }
+
+    public double getPorcentajeComision() {
+        return porcentajeComision;
+    }
+
+    public void setPorcentajeComision(double porcentajeComision) {
+        this.porcentajeComision = porcentajeComision;
+    }
+
+    @Override
+    public String toString() {
+        return super.toString() + "Vendedor{" +
+                "ventasMensuales=" + ventasMensuales +
+                ", porcentajeComision=" + porcentajeComision +
+                '}';
+    }
+
+    public double calcularBonificacionPorMeta () {
+        if (ventasMensuales > 5000000) {
+            return 0.1 * ventasMensuales;
+        }
+        return 0;
+    }
+
+    public double calcularSalario () {
+        return salarioBase + ((ventasMensuales * porcentajeComision) + calcularBonificacionPorMeta());
+    }
+
+
+    @Override
+    public String Info() {
+        return "SOY UN VENDEDOR: " + "nombre: " + nombre + ", id: " + id + ", salarioBase: " + salarioBase + ", ventas mensuales: " + ventasMensuales + ", porcentaje comision: " + porcentajeComision;
+    }
 }
